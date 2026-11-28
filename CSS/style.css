@@ -741,7 +741,7 @@ body.nav-open {
   display: flex;
   align-items: center;
   min-height: 70vh;
-  padding: var(--space-8) var(--gutter);
+  padding: var(--space-8) 0;
   overflow: hidden;
   background-color: var(--color-primary);
   color: var(--color-on-primary);
@@ -763,8 +763,13 @@ body.nav-open {
   background: linear-gradient(rgba(42, 27, 18, 0.75), rgba(42, 27, 18, 0.85));
 }
 
+/* Same 1140px container and inner padding as the navbar, so the hero text
+   lines up with the logo at every width */
 .hero__content {
-  max-width: 40rem;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
 .hero h1 {
