@@ -412,10 +412,33 @@
     </section>
   </main>
 
-  <!-- Footer landmark: footer content will be added in Step 14 -->
+  <!-- Footer landmark: brand, quick links, copyright, and back to top (Step 14) -->
   <footer class="site-footer">
-    <!-- Empty for Step 2 -->
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">Brew Haven Coffee</p>
+        <p class="site-footer__tagline">A neighborhood coffee shop for slow mornings and good company.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <ul class="site-footer__links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#hours-location">Hours &amp; Location</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__bottom">
+        <!-- PLACEHOLDER: update the year and business name when launching -->
+        <p class="site-footer__copyright">&copy; 2026 Brew Haven Coffee. All rights reserved.</p>
+      </div>
+    </div>
   </footer>
+
+  <!-- Back to top button: hidden until the visitor scrolls down (Step 14) -->
+  <button class="back-to-top" type="button" hidden>Back to top</button>
 
 </body>
 </html>

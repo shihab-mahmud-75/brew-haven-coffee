@@ -355,7 +355,48 @@ function initOpeningHours() {
 
 
 /* =========================================================
-   5. INITIALIZATION
+   5. BACK TO TOP
+   The button stays hidden until the visitor scrolls down. Clicking it
+   scrolls smoothly to the top (instantly if reduced motion is requested)
+   and moves focus to the header.
+   ========================================================= */
+
+/**
+ * Shows the back-to-top button after scrolling down, and wires its click.
+ * Does nothing if the button is missing.
+ */
+function initBackToTop() {
+  const button = document.querySelector('.back-to-top');
+  const header = document.getElementById('top');
+  if (!button) {
+    return;
+  }
+
+  const SHOW_AFTER_PX = 600;
+
+  /** Shows or hides the button based on the current scroll position. */
+  function updateVisibility() {
+    button.hidden = window.scrollY < SHOW_AFTER_PX;
+  }
+
+  button.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+
+    // Move focus to the top of the page so keyboard users stay oriented
+    if (header) {
+      header.setAttribute('tabindex', '-1');
+      header.focus({ preventScroll: true });
+    }
+  });
+
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  updateVisibility();
+}
+
+
+/* =========================================================
+   6. INITIALIZATION
    ========================================================= */
 
 /**
@@ -366,6 +407,7 @@ function init() {
   initMobileNavigation();
   initGalleryLightbox();
   initOpeningHours();
+  initBackToTop();
 }
 
 // Deferred script: the DOM is ready when DOMContentLoaded fires
