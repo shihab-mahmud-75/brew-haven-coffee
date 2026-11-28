@@ -204,6 +204,26 @@ button {
   box-shadow: var(--shadow-soft);
 }
 
+/* Skip link: off-screen until a keyboard user focuses it, then shown at the top left */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 200;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 /* Any element with an id lands below the header, not under it */
 [id] {
   scroll-margin-top: var(--scroll-offset);
@@ -532,14 +552,18 @@ body.nav-open {
 
 .lightbox__controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
 }
 
 .lightbox__counter {
+  order: -1;
+  width: 100%;
   margin: 0;
   font-size: var(--text-small);
+  text-align: center;
   color: var(--color-surface);
 }
 
@@ -1182,5 +1206,13 @@ body.nav-open {
   .site-footer__inner {
     grid-template-columns: 1fr auto;
     align-items: start;
+  }
+}
+
+/* Lightbox: counter sits between the buttons from 600px up */
+@media (min-width: 600px) {
+  .lightbox__counter {
+    order: 0;
+    width: auto;
   }
 }
