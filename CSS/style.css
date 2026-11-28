@@ -58,6 +58,7 @@
   --radius-md: 12px;
   --shadow-soft: 0 4px 12px rgba(59, 36, 24, 0.12);
   --touch-target-min: 44px;
+  --scroll-offset: 9rem;        /* Clears the two-row mobile header */
 }
 
 
@@ -192,14 +193,123 @@ button {
 
 /* =========================================================
    3. LAYOUT
-   (Added in later steps.)
    ========================================================= */
+
+/* Sticky header: stays visible while the visitor scrolls */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Any element with an id lands below the header, not under it */
+[id] {
+  scroll-margin-top: var(--scroll-offset);
+}
+
+/* Targets focused by script.js are not interactive, so they need no outline */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Smooth scrolling only when the visitor has not requested reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Navigation bar: logo, section links, and Get Directions button.
+   Mobile: logo and button on row one, links on row two (scrollable if needed).
+   Desktop: all on one row (see section 5). */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-2) var(--gutter);
+}
+
+.site-nav__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-on-primary);
+  text-decoration: none;
+}
+
+.site-nav__logo:hover {
+  color: var(--color-surface);
+}
+
+.site-nav__list {
+  order: 3;
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.site-nav__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  padding: 0 var(--space-3);
+  font-size: var(--text-small);
+  color: var(--color-surface);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav__list a:hover {
+  color: var(--color-on-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 
 
 /* =========================================================
    4. COMPONENTS
-   (Added in later steps.)
    ========================================================= */
+
+/* Button base: 44px minimum touch target, visible focus via base styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Light button for dark backgrounds: Espresso text on Crema (12.3:1) */
+.btn--light {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+/* Hover: Milk Foam text on the text-safe accent (6.58:1) */
+.btn--light:hover {
+  background-color: var(--color-accent-text);
+  color: var(--color-on-primary);
+}
 
 
 /* =========================================================
@@ -214,5 +324,15 @@ button {
     --text-body: 1.125rem;       /* 18px */
     --text-small: 0.875rem;      /* 14px */
     --gutter: var(--space-6);    /* 32px */
+    --scroll-offset: 6rem;       /* Clears the single-row desktop header */
+  }
+}
+
+/* Desktop navigation: links share one row, centered between logo and button */
+@media (min-width: 900px) {
+  .site-nav__list {
+    order: 0;
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }
