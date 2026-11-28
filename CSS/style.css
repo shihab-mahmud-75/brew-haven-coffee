@@ -592,6 +592,35 @@ body.nav-open {
 }
 
 
+/* Feature card: icon, title, and short text on a Crema surface */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Decorative icon. Caramel text shade gives 5.75:1 on Crema. */
+.feature-card__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-2);
+  color: var(--color-accent-text);
+}
+
+.feature-card__title {
+  font-size: var(--text-card);
+  margin: 0;
+}
+
+.feature-card__text {
+  margin: 0;
+}
+
+
 /* =========================================================
    5. SECTIONS
    ========================================================= */
@@ -706,6 +735,17 @@ body.nav-open {
 }
 
 
+/* Feature grid: one column on mobile (base), two from 600px, four from 900px */
+.feature-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: 1fr;
+}
+
+
 /* =========================================================
    6. RESPONSIVE (desktop type and spacing, 900px and up)
    ========================================================= */
@@ -811,6 +851,20 @@ body.nav-open {
 @media (min-width: 900px) {
   .gallery-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+/* Feature grid columns for tablet (600px) and desktop (900px) */
+@media (min-width: 600px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--space-5);
   }
 }
