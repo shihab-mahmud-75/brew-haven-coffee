@@ -57,7 +57,25 @@
 
   <!-- Main landmark: page sections will be added one at a time in later steps -->
   <main id="main-content" tabindex="-1">
-    <!-- Empty for Step 2 -->
+
+    <!-- Hero section (Step 6): opening message and main actions -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <!-- PLACEHOLDER: replace with real interior photo (WebP recommended) -->
+      <!-- Not lazy-loaded: this is the Largest Contentful Paint image -->
+      <img class="hero__image" src="images/placeholder-hero-interior.svg" alt="" width="1600" height="900" fetchpriority="high">
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <h1 id="hero-title">Brew Haven Coffee</h1>
+        <!-- PLACEHOLDER: fictional tagline, replace with approved wording -->
+        <p class="hero__tagline">Slow mornings, good coffee, and a place to belong.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#menu">View Menu</a>
+          <a class="btn btn--outline" href="#hours-location">Find Us</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer landmark: footer content will be added in Step 14 -->

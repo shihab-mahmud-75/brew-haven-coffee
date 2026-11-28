@@ -405,8 +405,77 @@ body.nav-open {
 }
 
 
+/* Outline button for dark backgrounds: Milk Foam border and text */
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--color-on-primary);
+  color: var(--color-on-primary);
+}
+
+/* Hover: fill with Milk Foam and switch the text to Espresso (14.03:1) */
+.btn--outline:hover {
+  background-color: var(--color-on-primary);
+  color: var(--color-primary);
+}
+
+
 /* =========================================================
-   5. RESPONSIVE (desktop type and spacing, 900px and up)
+   5. SECTIONS
+   ========================================================= */
+
+/* Hero: full-width opening with a photo, a dark overlay, and the title.
+   The overlay keeps Milk Foam text at 7:1 or higher even over a bright photo. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
+  padding: var(--space-8) var(--gutter);
+  overflow: hidden;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(42, 27, 18, 0.75), rgba(42, 27, 18, 0.85));
+}
+
+.hero__content {
+  max-width: 40rem;
+}
+
+.hero h1 {
+  margin-bottom: var(--space-4);
+  color: var(--color-on-primary);
+}
+
+.hero__tagline {
+  max-width: 32rem;
+  margin-bottom: var(--space-6);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+
+/* =========================================================
+   6. RESPONSIVE (desktop type and spacing, 900px and up)
    ========================================================= */
 
 @media (min-width: 900px) {
@@ -460,5 +529,14 @@ body.nav-open {
   .site-nav__cta {
     width: auto;
     margin-top: 0;
+  }
+}
+
+/* Hero: taller on desktop */
+@media (min-width: 900px) {
+  .hero {
+    min-height: 85vh;
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-9);
   }
 }
