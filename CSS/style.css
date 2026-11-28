@@ -867,4 +867,940 @@ body.nav-open {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-5);
   }
+}/* =========================================================
+   Brew Haven Coffee: Stylesheet
+   Step 3: design tokens and base styles.
+   Later steps add: layout, components, sections, responsive rules.
+   ========================================================= */
+
+
+/* =========================================================
+   1. VARIABLES (design tokens)
+   All colors, fonts, and spacing live here. Change values here only.
+   ========================================================= */
+
+:root {
+  /* --- Approved palette --- */
+  --color-primary: #3B2418;      /* Espresso Brown: header, footer, headings */
+  --color-accent: #B5651D;       /* Roasted Caramel: borders, decoration, large text only */
+  --color-surface: #F5EBDD;      /* Crema Cream: section backgrounds, cards */
+  --color-background: #FFFBF5;   /* Milk Foam: page background */
+  --color-text: #2A1B12;         /* Dark Roast: body text */
+  --color-support: #7D8B6A;      /* Sage Leaf: icons and large text only */
+
+  /* --- Derived colors (PROPOSED, pending owner approval) ---
+     Roasted Caramel reaches only 4.21:1 on Milk Foam, below the
+     4.5:1 needed for normal text. This darker shade of the same hue
+     reaches 6.58:1 on Milk Foam and 5.75:1 on Crema Cream. */
+  --color-accent-text: #8A4B14;  /* Links and text-bearing buttons */
+  --color-on-primary: #FFFBF5;   /* Text placed on Espresso Brown */
+  --color-focus: #B5651D;        /* Focus outline (non-text, 3:1 minimum) */
+
+  /* --- Typography --- */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Mobile type scale (below 900px). Desktop values override in section 5. */
+  --text-hero: 2.25rem;          /* 36px */
+  --text-section: 1.75rem;       /* 28px */
+  --text-card: 1.25rem;          /* 20px */
+  --text-body: 1rem;             /* 16px */
+  --text-small: 0.8125rem;       /* 13px */
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+
+  /* --- Spacing scale --- */
+  --space-1: 0.25rem;            /* 4px */
+  --space-2: 0.5rem;             /* 8px */
+  --space-3: 0.75rem;            /* 12px */
+  --space-4: 1rem;               /* 16px */
+  --space-5: 1.5rem;             /* 24px */
+  --space-6: 2rem;               /* 32px */
+  --space-7: 3rem;               /* 48px */
+  --space-8: 4rem;               /* 64px */
+  --space-9: 6rem;               /* 96px */
+
+  /* --- Layout and shape --- */
+  --gutter: var(--space-4);      /* Side padding (mobile) */
+  --container-max: 1140px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow-soft: 0 4px 12px rgba(59, 36, 24, 0.12);
+  --touch-target-min: 44px;
+  --scroll-offset: 5rem;        /* Clears the one-row mobile header */
+}
+
+
+/* =========================================================
+   2. BASE (reset and global element styles)
+   ========================================================= */
+
+/* Predictable box model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margins from common block elements */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+/* Keep text size stable when phones rotate */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Global body text and colors. min-width prevents layout collapse below 320px. */
+body {
+  min-width: 320px;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings use the serif display face in the primary brown */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  color: var(--color-primary);
+}
+
+h1 {
+  font-size: var(--text-hero);
+}
+
+h2 {
+  font-size: var(--text-section);
+}
+
+h3 {
+  font-size: var(--text-card);
+}
+
+p {
+  margin-bottom: var(--space-4);
+}
+
+/* Links use the text-safe accent shade, underlined for clarity */
+a {
+  color: var(--color-accent-text);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+/* Images never overflow their container */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Form and button elements inherit the page font */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Visible focus for keyboard users on every interactive element */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Utility: hide content visually but keep it available to screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Accessibility: reduce motion for users who request it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================================
+   3. LAYOUT
+   ========================================================= */
+
+/* Sticky header: stays visible while the visitor scrolls */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Any element with an id lands below the header, not under it */
+[id] {
+  scroll-margin-top: var(--scroll-offset);
+}
+
+/* Lock page scroll while the mobile menu is open (class set by script.js) */
+body.nav-open {
+  overflow: hidden;
+}
+
+/* Targets focused by script.js are not interactive, so they need no outline */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Smooth scrolling only when the visitor has not requested reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Navigation bar: logo, hamburger toggle, and a menu panel.
+   Mobile: the panel drops down under the bar when open.
+   Desktop (900px and up): links and button share one row (see section 5). */
+.site-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-2) var(--gutter);
+}
+
+.site-nav__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-on-primary);
+  text-decoration: none;
+}
+
+.site-nav__logo:hover {
+  color: var(--color-surface);
+}
+
+/* Hamburger button: 44px touch target, Crema outline on Espresso */
+.site-nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-on-primary);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.site-nav__toggle:hover {
+  background-color: rgba(245, 235, 221, 0.12);
+}
+
+/* Three-bar icon. The bars become an X while the menu is open. */
+.site-nav__icon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 12px;
+}
+
+.site-nav__icon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.site-nav__icon span:nth-child(1) {
+  top: 0;
+}
+
+.site-nav__icon span:nth-child(2) {
+  top: 5px;
+}
+
+.site-nav__icon span:nth-child(3) {
+  top: 10px;
+}
+
+.site-nav.is-open .site-nav__icon span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.site-nav.is-open .site-nav__icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.site-nav.is-open .site-nav__icon span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Menu panel: hidden on mobile unless the menu is open */
+.site-nav__panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: var(--space-3) var(--gutter) var(--space-5);
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.site-nav.is-open .site-nav__panel {
+  display: flex;
+}
+
+/* Link list: stacked full-width rows on mobile */
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__list a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid rgba(245, 235, 221, 0.15);
+  font-size: var(--text-body);
+  color: var(--color-surface);
+  text-decoration: none;
+}
+
+.site-nav__list li:last-child a {
+  border-bottom: none;
+}
+
+.site-nav__list a:hover {
+  color: var(--color-on-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-nav__cta {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+
+/* =========================================================
+   4. COMPONENTS
+   ========================================================= */
+
+/* Button base: 44px minimum touch target, visible focus via base styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Light button for dark backgrounds: Espresso text on Crema (12.3:1) */
+.btn--light {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+/* Hover: Milk Foam text on the text-safe accent (6.58:1) */
+.btn--light:hover {
+  background-color: var(--color-accent-text);
+  color: var(--color-on-primary);
+}
+
+
+/* Outline button for dark backgrounds: Milk Foam border and text */
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--color-on-primary);
+  color: var(--color-on-primary);
+}
+
+/* Hover: fill with Milk Foam and switch the text to Espresso (14.03:1) */
+.btn--outline:hover {
+  background-color: var(--color-on-primary);
+  color: var(--color-primary);
+}
+
+
+/* Placeholder badge: marks sample content for the owner. Remove before launch. */
+.placeholder-badge {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 1px dashed var(--color-accent-text);
+  border-radius: 999px;
+  background-color: var(--color-background);
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+
+/* Menu card: image, name, description, and price on a Crema surface */
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.menu-card__media {
+  margin: 0;
+}
+
+.menu-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.menu-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.menu-card__name {
+  font-size: var(--text-card);
+  margin: 0;
+}
+
+.menu-card__description {
+  margin: 0;
+}
+
+/* Price sits at the bottom of each card. Text-safe accent: 5.75:1 on Crema. */
+.menu-card__price {
+  margin: auto 0 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-accent-text);
+}
+
+
+/* Lightbox: native dialog. Backdrop covers the page; panel uses Espresso. */
+.lightbox {
+  width: min(96vw, 1100px);
+  max-width: none;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox::backdrop {
+  background-color: rgba(42, 27, 18, 0.9);
+}
+
+.lightbox__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.lightbox__top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lightbox__figure {
+  margin: 0;
+}
+
+.lightbox__image {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.lightbox__caption {
+  margin-top: var(--space-2);
+  text-align: center;
+  color: var(--color-surface);
+}
+
+.lightbox__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.lightbox__counter {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--color-surface);
+}
+
+/* Lightbox buttons: 44px targets, Crema outline on Espresso */
+.lightbox__close,
+.lightbox__prev,
+.lightbox__next {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-on-primary);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.lightbox__close:hover,
+.lightbox__prev:hover,
+.lightbox__next:hover {
+  background-color: rgba(245, 235, 221, 0.12);
+}
+
+/* Gallery thumbnail: a button wrapping the image, so it works with the keyboard */
+.gallery-item {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.gallery-item__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-item__image {
+  transform: scale(1.03);
+}
+
+
+/* Feature card: icon, title, and short text on a Crema surface */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Decorative icon. Caramel text shade gives 5.75:1 on Crema. */
+.feature-card__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-2);
+  color: var(--color-accent-text);
+}
+
+.feature-card__title {
+  font-size: var(--text-card);
+  margin: 0;
+}
+
+.feature-card__text {
+  margin: 0;
+}
+
+
+/* Testimonial card: quote and author on a Crema surface */
+.testimonial-card {
+  margin: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.testimonial-card__figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+}
+
+.testimonial-card__quote {
+  flex: 1;
+  margin: 0 0 var(--space-4);
+}
+
+.testimonial-card__quote p {
+  margin: 0;
+  font-style: italic;
+}
+
+.testimonial-card__author {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.testimonial-card__name {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.testimonial-card__role {
+  font-size: var(--text-small);
+}
+
+
+/* =========================================================
+   5. SECTIONS
+   ========================================================= */
+
+/* Hero: full-width opening with a photo, a dark overlay, and the title.
+   The overlay keeps Milk Foam text at 7:1 or higher even over a bright photo. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
+  padding: var(--space-8) var(--gutter);
+  overflow: hidden;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(42, 27, 18, 0.75), rgba(42, 27, 18, 0.85));
+}
+
+.hero__content {
+  max-width: 40rem;
+}
+
+.hero h1 {
+  margin-bottom: var(--space-4);
+  color: var(--color-on-primary);
+}
+
+.hero__tagline {
+  max-width: 32rem;
+  margin-bottom: var(--space-6);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+
+/* Generic section wrapper: padding and a centered, max-width container */
+.section {
+  padding: var(--space-8) var(--gutter);
+}
+
+.section--surface {
+  background-color: var(--color-surface);
+}
+
+.section__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* About: text and image stacked on mobile (grid below), two columns on desktop */
+.about__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.about__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+
+/* Section intro paragraph under a heading */
+.section__intro {
+  max-width: 40rem;
+  margin-bottom: var(--space-6);
+}
+
+/* Menu grid: one column on mobile (base), two from 600px, three from 900px */
+.menu-grid {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: 1fr;
+}
+
+
+/* Gallery grid: one column on mobile (base), two from 600px, three from 900px */
+.gallery-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: 1fr;
+}
+
+
+/* Feature grid: one column on mobile (base), two from 600px, four from 900px */
+.feature-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: 1fr;
+}
+
+
+/* Testimonial grid: one column on mobile (base), two from 600px, three from 900px */
+.testimonial-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: 1fr;
+}
+
+
+/* =========================================================
+   6. RESPONSIVE (desktop type and spacing, 900px and up)
+   ========================================================= */
+
+@media (min-width: 900px) {
+  :root {
+    --text-hero: 3.5rem;         /* 56px */
+    --text-section: 2.5rem;      /* 40px */
+    --text-card: 1.375rem;       /* 22px */
+    --text-body: 1.125rem;       /* 18px */
+    --text-small: 0.875rem;      /* 14px */
+    --gutter: var(--space-6);    /* 32px */
+    --scroll-offset: 6rem;       /* Clears the single-row desktop header */
+  }
+}
+
+/* Desktop navigation: hamburger hidden; links and button share one row */
+@media (min-width: 900px) {
+  .site-nav__toggle {
+    display: none;
+  }
+
+  .site-nav__panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .site-nav__list {
+    flex: 1 1 auto;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-1);
+    overflow-x: auto;
+  }
+
+  .site-nav__list a {
+    padding: 0 var(--space-3);
+    border-bottom: none;
+    font-size: var(--text-small);
+    white-space: nowrap;
+  }
+
+  .site-nav__cta {
+    width: auto;
+    margin-top: 0;
+  }
+}
+
+/* Hero: taller on desktop */
+@media (min-width: 900px) {
+  .hero {
+    min-height: 85vh;
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-9);
+  }
+}
+
+/* Sections and About: more space and two columns on desktop */
+@media (min-width: 900px) {
+  .section {
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-9);
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-7);
+  }
+}
+
+/* Menu grid columns for tablet (600px) and desktop (900px) */
+@media (min-width: 600px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+/* Gallery columns for tablet (600px) and desktop (900px) */
+@media (min-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+/* Feature grid columns for tablet (600px) and desktop (900px) */
+@media (min-width: 600px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+/* Testimonial columns for tablet (600px) and desktop (900px) */
+@media (min-width: 600px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
 }
