@@ -7,8 +7,60 @@
 
   <!-- Page title and description -->
   <title>Brew Haven Coffee</title>
-  <!-- PLACEHOLDER: replace with final approved meta description -->
-  <meta name="description" content="Placeholder description for Brew Haven Coffee, a fictional demonstration landing page.">
+  <!-- SEO: description, canonical URL, and social sharing tags (Step 15) -->
+  <!-- PLACEHOLDER: update the canonical URL and og:url to the real domain before launch -->
+  <meta name="description" content="Brew Haven Coffee is a neighborhood coffee shop for slow mornings and good company. See the menu, opening hours, location, and contact details.">
+  <link rel="canonical" href="https://www.example.com/">
+
+  <!-- Open Graph tags for link previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brew Haven Coffee">
+  <meta property="og:title" content="Brew Haven Coffee">
+  <meta property="og:description" content="A neighborhood coffee shop for slow mornings and good company.">
+  <meta property="og:url" content="https://www.example.com/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1769184618842-068a5ad1a112?w=1200&h=630&fit=crop&q=80&auto=format">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter/X card tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brew Haven Coffee">
+  <meta name="twitter:description" content="A neighborhood coffee shop for slow mornings and good company.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1769184618842-068a5ad1a112?w=1200&h=630&fit=crop&q=80&auto=format">
+
+  <!-- Structured data (JSON-LD): data only, not executable code.
+       PLACEHOLDER: all values are fictional. Keep the opening hours in sync with the hours table. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Brew Haven Coffee",
+    "description": "A neighborhood coffee shop for slow mornings and good company.",
+    "url": "https://www.example.com/",
+    "image": "https://images.unsplash.com/photo-1769184618842-068a5ad1a112?w=1200&h=630&fit=crop&q=80&auto=format",
+    "telephone": "+1-555-010-0123",
+    "email": "hello@example.com",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Example Street",
+      "addressLocality": "Sample City"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday", "Sunday"],
+        "opens": "08:00",
+        "closes": "16:00"
+      }
+    ]
+  }
+  </script>
 
   <!-- Google Fonts: Playfair Display (headings) and Inter (body text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
