@@ -24,25 +24,34 @@
   <!-- Skip link: first focusable element, jumps past the header -->
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Header landmark: sticky navigation bar (Step 4) -->
+  <!-- Header landmark: sticky navigation bar with mobile menu (Steps 4 and 5) -->
   <header class="site-header" id="top">
     <nav class="site-nav" aria-label="Main navigation">
       <a class="site-nav__logo" href="#top">Brew Haven Coffee</a>
 
-      <ul class="site-nav__list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#menu">Menu</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#why-choose-us">Why Choose Us</a></li>
-        <li><a href="#testimonials">Testimonials</a></li>
-        <li><a href="#hours-location">Hours &amp; Location</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <!-- Hamburger toggle: visible below 900px only -->
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-panel">
+        <span class="site-nav__toggle-label">Menu</span>
+        <span class="site-nav__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
 
-      <!-- PLACEHOLDER: replace with real address; currently a fictional address -->
-      <a class="btn btn--light site-nav__cta" href="https://www.google.com/maps/search/?api=1&amp;query=123+Example+Street+Sample+City" target="_blank" rel="noopener noreferrer">
-        Get Directions<span class="visually-hidden"> (opens in a new tab)</span>
-      </a>
+      <!-- Menu panel: dropdown on mobile, single row on desktop -->
+      <div class="site-nav__panel" id="site-nav-panel">
+        <ul class="site-nav__list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#why-choose-us">Why Choose Us</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#hours-location">Hours &amp; Location</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- PLACEHOLDER: replace with real address; currently a fictional address -->
+        <a class="btn btn--light site-nav__cta" href="https://www.google.com/maps/search/?api=1&amp;query=123+Example+Street+Sample+City" target="_blank" rel="noopener noreferrer">
+          Get Directions<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
     </nav>
   </header>
 

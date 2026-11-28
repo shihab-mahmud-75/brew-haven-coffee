@@ -58,7 +58,7 @@
   --radius-md: 12px;
   --shadow-soft: 0 4px 12px rgba(59, 36, 24, 0.12);
   --touch-target-min: 44px;
-  --scroll-offset: 9rem;        /* Clears the two-row mobile header */
+  --scroll-offset: 5rem;        /* Clears the one-row mobile header */
 }
 
 
@@ -209,6 +209,11 @@ button {
   scroll-margin-top: var(--scroll-offset);
 }
 
+/* Lock page scroll while the mobile menu is open (class set by script.js) */
+body.nav-open {
+  overflow: hidden;
+}
+
 /* Targets focused by script.js are not interactive, so they need no outline */
 [tabindex="-1"]:focus {
   outline: none;
@@ -221,15 +226,15 @@ button {
   }
 }
 
-/* Navigation bar: logo, section links, and Get Directions button.
-   Mobile: logo and button on row one, links on row two (scrollable if needed).
-   Desktop: all on one row (see section 5). */
+/* Navigation bar: logo, hamburger toggle, and a menu panel.
+   Mobile: the panel drops down under the bar when open.
+   Desktop (900px and up): links and button share one row (see section 5). */
 .site-nav {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--space-3);
   max-width: var(--container-max);
   margin: 0 auto;
   padding: var(--space-2) var(--gutter);
@@ -250,33 +255,121 @@ button {
   color: var(--color-surface);
 }
 
-.site-nav__list {
-  order: 3;
-  flex-basis: 100%;
-  display: flex;
+/* Hamburger button: 44px touch target, Crema outline on Espresso */
+.site-nav__toggle {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-on-primary);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.site-nav__toggle:hover {
+  background-color: rgba(245, 235, 221, 0.12);
+}
+
+/* Three-bar icon. The bars become an X while the menu is open. */
+.site-nav__icon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 12px;
+}
+
+.site-nav__icon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.site-nav__icon span:nth-child(1) {
+  top: 0;
+}
+
+.site-nav__icon span:nth-child(2) {
+  top: 5px;
+}
+
+.site-nav__icon span:nth-child(3) {
+  top: 10px;
+}
+
+.site-nav.is-open .site-nav__icon span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.site-nav.is-open .site-nav__icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.site-nav.is-open .site-nav__icon span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Menu panel: hidden on mobile unless the menu is open */
+.site-nav__panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: var(--space-3) var(--gutter) var(--space-5);
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.site-nav.is-open .site-nav__panel {
+  display: flex;
+}
+
+/* Link list: stacked full-width rows on mobile */
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-x: auto;
 }
 
 .site-nav__list a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   min-height: var(--touch-target-min);
-  padding: 0 var(--space-3);
-  font-size: var(--text-small);
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid rgba(245, 235, 221, 0.15);
+  font-size: var(--text-body);
   color: var(--color-surface);
   text-decoration: none;
-  white-space: nowrap;
+}
+
+.site-nav__list li:last-child a {
+  border-bottom: none;
 }
 
 .site-nav__list a:hover {
   color: var(--color-on-primary);
   text-decoration: underline;
   text-underline-offset: 0.25em;
+}
+
+.site-nav__cta {
+  width: 100%;
+  margin-top: var(--space-2);
 }
 
 
@@ -328,11 +421,44 @@ button {
   }
 }
 
-/* Desktop navigation: links share one row, centered between logo and button */
+/* Desktop navigation: hamburger hidden; links and button share one row */
 @media (min-width: 900px) {
-  .site-nav__list {
-    order: 0;
+  .site-nav__toggle {
+    display: none;
+  }
+
+  .site-nav__panel {
+    display: flex;
     flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .site-nav__list {
+    flex: 1 1 auto;
+    flex-direction: row;
     justify-content: center;
+    gap: var(--space-1);
+    overflow-x: auto;
+  }
+
+  .site-nav__list a {
+    padding: 0 var(--space-3);
+    border-bottom: none;
+    font-size: var(--text-small);
+    white-space: nowrap;
+  }
+
+  .site-nav__cta {
+    width: auto;
+    margin-top: 0;
   }
 }
