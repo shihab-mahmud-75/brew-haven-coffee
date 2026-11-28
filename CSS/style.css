@@ -419,6 +419,20 @@ body.nav-open {
 }
 
 
+/* Placeholder badge: marks sample content for the owner. Remove before launch. */
+.placeholder-badge {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 1px dashed var(--color-accent-text);
+  border-radius: 999px;
+  background-color: var(--color-background);
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+
 /* =========================================================
    5. SECTIONS
    ========================================================= */
@@ -471,6 +485,37 @@ body.nav-open {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+}
+
+
+/* Generic section wrapper: padding and a centered, max-width container */
+.section {
+  padding: var(--space-8) var(--gutter);
+}
+
+.section--surface {
+  background-color: var(--color-surface);
+}
+
+.section__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* About: text and image stacked on mobile (grid below), two columns on desktop */
+.about__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.about__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
 }
 
 
@@ -538,5 +583,19 @@ body.nav-open {
     min-height: 85vh;
     padding-top: var(--space-9);
     padding-bottom: var(--space-9);
+  }
+}
+
+/* Sections and About: more space and two columns on desktop */
+@media (min-width: 900px) {
+  .section {
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-9);
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-7);
   }
 }
