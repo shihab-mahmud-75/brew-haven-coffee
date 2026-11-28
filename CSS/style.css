@@ -481,6 +481,117 @@ body.nav-open {
 }
 
 
+/* Lightbox: native dialog. Backdrop covers the page; panel uses Espresso. */
+.lightbox {
+  width: min(96vw, 1100px);
+  max-width: none;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox::backdrop {
+  background-color: rgba(42, 27, 18, 0.9);
+}
+
+.lightbox__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.lightbox__top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lightbox__figure {
+  margin: 0;
+}
+
+.lightbox__image {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.lightbox__caption {
+  margin-top: var(--space-2);
+  text-align: center;
+  color: var(--color-surface);
+}
+
+.lightbox__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.lightbox__counter {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--color-surface);
+}
+
+/* Lightbox buttons: 44px targets, Crema outline on Espresso */
+.lightbox__close,
+.lightbox__prev,
+.lightbox__next {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-on-primary);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.lightbox__close:hover,
+.lightbox__prev:hover,
+.lightbox__next:hover {
+  background-color: rgba(245, 235, 221, 0.12);
+}
+
+/* Gallery thumbnail: a button wrapping the image, so it works with the keyboard */
+.gallery-item {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.gallery-item__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-item__image {
+  transform: scale(1.03);
+}
+
+
 /* =========================================================
    5. SECTIONS
    ========================================================= */
@@ -584,6 +695,17 @@ body.nav-open {
 }
 
 
+/* Gallery grid: one column on mobile (base), two from 600px, three from 900px */
+.gallery-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: 1fr;
+}
+
+
 /* =========================================================
    6. RESPONSIVE (desktop type and spacing, 900px and up)
    ========================================================= */
@@ -676,5 +798,19 @@ body.nav-open {
   .menu-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-6);
+  }
+}
+
+/* Gallery columns for tablet (600px) and desktop (900px) */
+@media (min-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
   }
 }

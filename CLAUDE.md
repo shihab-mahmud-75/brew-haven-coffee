@@ -39,7 +39,7 @@ These rules apply to every change made to this project. They take priority over 
 - After each step, list the files created or modified and describe how to verify them.
 - Name any placeholder content that was introduced in that step.
 
-## 5. Content Rules
+## 5. Content Rules (partly overridden from Step 10; see section 11)
 
 - Use fictional placeholder content only.
 - Mark every placeholder clearly, both visibly where appropriate and in the HTML with a comment in this form:
@@ -110,3 +110,12 @@ Before reporting a step as complete, confirm:
 - No unrelated files were changed.
 - Placeholders are labeled.
 - The explanation of changes has been written.
+
+## 11. Override: Real Photography and Authentic Copy (effective Step 10 onward)
+
+- Replace the earlier fictional-only and SVG-placeholder rules in section 5 with the following.
+- Images: use real coffee shop photography hosted at working Unsplash URLs. Each URL must come from a verified Unsplash photo page, not from memory. Use `?w=...&h=...&fit=crop&q=80&auto=format` parameters for consistent sizing.
+- Copy: write authentic, generic coffee shop copy. Do not invent reviews, awards, certifications, founding dates, sourcing claims, or other specific business facts.
+- Items and prices remain placeholder values until the owner confirms them. Mark prices in the HTML with a comment.
+- The shop name "Brew Haven Coffee," the address, phone, email, and hours are still placeholder values and must be replaced before launch.
+- Before launch, the owner must review all copy and confirm the images and their licenses.
