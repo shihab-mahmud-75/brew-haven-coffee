@@ -263,6 +263,7 @@ body.nav-open {
 .site-nav__logo {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: var(--touch-target-min);
   font-family: var(--font-heading);
   font-size: 1.25rem;
@@ -273,6 +274,13 @@ body.nav-open {
 
 .site-nav__logo:hover {
   color: var(--color-surface);
+}
+
+/* Coffee cup icon beside the brand name; uses the logo's color */
+.site-nav__logo-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
 }
 
 /* Hamburger button: 44px touch target, Crema outline on Espresso */

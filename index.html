@@ -65,6 +65,9 @@
   <!-- Preload the hero image: it is the Largest Contentful Paint element -->
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1769184618842-068a5ad1a112?w=1600&h=900&fit=crop&q=80&auto=format" fetchpriority="high">
 
+  <!-- Favicon: coffee cup SVG -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
   <!-- Google Fonts: Playfair Display (headings) and Inter (body text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,7 +85,12 @@
   <!-- Header landmark: sticky navigation bar with mobile menu (Steps 4 and 5) -->
   <header class="site-header" id="top">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="site-nav__logo" href="#top">Brew Haven Coffee</a>
+      <a class="site-nav__logo" href="#top">
+        <svg class="site-nav__logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M11 3v2"/>
+        </svg>
+        <span class="visually-hidden">Brew Haven Coffee</span>
+      </a>
 
       <!-- Hamburger toggle: visible below 900px only -->
       <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-panel">
@@ -431,35 +439,30 @@
       </div>
     </section>
 
-    <!-- Contact section (Step 13): tappable phone and email, social placeholders. Contact form is deferred. -->
+    <!-- Contact section: phone, email, and social links -->
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="section__inner contact__grid">
 
         <div class="contact__details">
           <h2 id="contact-title">Contact Us</h2>
-          <!-- PLACEHOLDER: remove this badge once real contact details are confirmed -->
-          <p class="placeholder-badge">Placeholder contact details</p>
 
           <ul class="contact-list">
             <li class="contact-list__item">
               <span class="contact-list__label">Phone</span>
-              <!-- PLACEHOLDER: reserved fictional number -->
-              <a class="contact-list__link" href="tel:+15550100123">(555) 010-0123</a>
+              <a class="contact-list__link" href="tel:+8801943425846">01943425846</a>
             </li>
             <li class="contact-list__item">
               <span class="contact-list__label">Email</span>
-              <!-- PLACEHOLDER: reserved fictional address -->
-              <a class="contact-list__link" href="mailto:hello@example.com">hello@example.com</a>
+              <a class="contact-list__link" href="mailto:mdali459032@gmail.com">mdali459032@gmail.com</a>
             </li>
           </ul>
         </div>
 
         <div class="contact__social">
           <h3>Follow Us</h3>
-          <!-- PLACEHOLDER: replace # with real social profile URLs; open in a new tab with rel="noopener noreferrer" -->
           <ul class="social-list">
-            <li><a class="social-list__link" href="#">Instagram<span class="visually-hidden"> (placeholder link)</span></a></li>
-            <li><a class="social-list__link" href="#">Facebook<span class="visually-hidden"> (placeholder link)</span></a></li>
+            <li><a class="social-list__link" href="https://www.facebook.com/shihabmahmud075/" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a class="social-list__link" href="https://www.instagram.com/shihabmahmud075/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
           </ul>
         </div>
 
