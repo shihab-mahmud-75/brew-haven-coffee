@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- PLACEHOLDER IMAGE: generic illustration for Sample Flat White; replace with a real product photo -->
+  <rect width="800" height="600" fill="#E9DCC9"/>
+  <circle cx="400" cy="290" r="150" fill="#8A4B14" opacity="0.75"/>
+  <text x="400" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#2A1B12">PLACEHOLDER: Sample Flat White</text>
+</svg>
