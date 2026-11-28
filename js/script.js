@@ -228,7 +228,134 @@ function initGalleryLightbox() {
 
 
 /* =========================================================
-   4. INITIALIZATION
+   4. OPENING HOURS AND OPEN/CLOSED STATUS
+   Reads each day's open and close times from the data attributes on the
+   hours table (data-day: 0 = Sunday ... 6 = Saturday; times in 24-hour HH:MM).
+   Uses the visitor's local time. Updates every minute.
+   ========================================================= */
+
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/**
+ * Converts "HH:MM" into minutes since midnight.
+ * @param {string|undefined} time - Time string, or empty for a closed day.
+ * @returns {number|null} Minutes since midnight, or null if no time was given.
+ */
+function timeToMinutes(time) {
+  if (!time) {
+    return null;
+  }
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * 60 + minutes;
+}
+
+/**
+ * Formats minutes since midnight as a 12-hour time, such as "7:00 AM".
+ * @param {number} totalMinutes - Minutes since midnight.
+ * @returns {string} Formatted time.
+ */
+function formatTime(totalMinutes) {
+  const hours24 = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  const period = hours24 < 12 ? 'AM' : 'PM';
+  const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+  return `${hours12}:${String(minutes).padStart(2, '0')} ${period}`;
+}
+
+/**
+ * Sets up the Open/Closed status and highlights today's row in the hours table.
+ * Does nothing if the markup is missing.
+ */
+function initOpeningHours() {
+  const table = document.querySelector('.hours-table');
+  const status = document.getElementById('hours-status');
+  if (!table || !status) {
+    return;
+  }
+
+  const label = status.querySelector('.hours__status-label');
+  const detail = status.querySelector('.hours__status-detail');
+  const rows = Array.from(table.querySelectorAll('tbody tr[data-day]'));
+
+  const schedule = rows.map((row) => ({
+    row,
+    day: Number(row.dataset.day),
+    open: timeToMinutes(row.dataset.open),
+    close: timeToMinutes(row.dataset.close),
+    todayLabel: row.querySelector('.hours__today'),
+  }));
+
+  const entryForDay = (day) => schedule.find((entry) => entry.day === day);
+
+  /**
+   * Finds the next opening time after now, looking up to a week ahead.
+   * @param {number} today - Today's day number (0 to 6).
+   * @param {number} nowMinutes - Current minutes since midnight.
+   * @returns {string} A phrase such as "Opens today at 7:00 AM", or an empty string.
+   */
+  function nextOpeningText(today, nowMinutes) {
+    for (let offset = 0; offset < 7; offset += 1) {
+      const day = (today + offset) % 7;
+      const entry = entryForDay(day);
+      if (!entry || entry.open === null) {
+        continue;
+      }
+      if (offset === 0 && nowMinutes >= entry.open) {
+        continue;
+      }
+      const time = formatTime(entry.open);
+      if (offset === 0) {
+        return `Opens today at ${time}`;
+      }
+      if (offset === 1) {
+        return `Opens tomorrow at ${time}`;
+      }
+      return `Opens ${DAY_NAMES[day]} at ${time}`;
+    }
+    return '';
+  }
+
+  /** Recalculates the status, the detail line, and today's highlight. */
+  function updateStatus() {
+    const now = new Date();
+    const today = now.getDay();
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const todayEntry = entryForDay(today);
+
+    schedule.forEach((entry) => {
+      const isToday = entry.day === today;
+      entry.row.classList.toggle('is-today', isToday);
+      if (entry.todayLabel) {
+        entry.todayLabel.hidden = !isToday;
+      }
+    });
+
+    const isOpen = Boolean(
+      todayEntry &&
+        todayEntry.open !== null &&
+        nowMinutes >= todayEntry.open &&
+        nowMinutes < todayEntry.close
+    );
+
+    if (isOpen) {
+      status.dataset.state = 'open';
+      label.textContent = 'Open now';
+      detail.textContent = `Closes at ${formatTime(todayEntry.close)}`;
+    } else {
+      status.dataset.state = 'closed';
+      label.textContent = 'Closed now';
+      detail.textContent = nextOpeningText(today, nowMinutes);
+    }
+  }
+
+  updateStatus();
+  // Re-check every minute so the status changes at opening and closing times
+  setInterval(updateStatus, 60 * 1000);
+}
+
+
+/* =========================================================
+   5. INITIALIZATION
    ========================================================= */
 
 /**
@@ -238,6 +365,7 @@ function init() {
   initSmoothScrolling();
   initMobileNavigation();
   initGalleryLightbox();
+  initOpeningHours();
 }
 
 // Deferred script: the DOM is ready when DOMContentLoaded fires

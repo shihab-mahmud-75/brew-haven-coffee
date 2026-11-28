@@ -302,6 +302,79 @@
         </ul>
       </div>
     </section>
+
+    <!-- Hours & Location section (Step 12): hours table, live Open/Closed status, address, directions -->
+    <!-- PLACEHOLDER: hours and address are fictional. Edit the data-open and data-close values in the table below. -->
+    <section class="section section--surface" id="hours-location" aria-labelledby="hours-title">
+      <div class="section__inner hours__grid">
+
+        <div class="hours__schedule">
+          <h2 id="hours-title">Hours &amp; Location</h2>
+          <!-- PLACEHOLDER: remove this badge once real hours are confirmed -->
+          <p class="placeholder-badge">Placeholder hours and address</p>
+
+          <p class="hours__status" id="hours-status" role="status" data-state="unknown">
+            <span class="hours__dot" aria-hidden="true"></span>
+            <span class="hours__status-label">Checking hours</span>
+            <span class="hours__status-detail"></span>
+          </p>
+
+          <table class="hours-table">
+            <caption class="visually-hidden">Opening hours by day</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr data-day="1" data-open="07:00" data-close="18:00">
+              <th scope="row">Monday<span class="hours__today" hidden> (today)</span></th>
+              <td>7:00 AM to 6:00 PM</td>
+            </tr>
+            <tr data-day="2" data-open="07:00" data-close="18:00">
+              <th scope="row">Tuesday<span class="hours__today" hidden> (today)</span></th>
+              <td>7:00 AM to 6:00 PM</td>
+            </tr>
+            <tr data-day="3" data-open="07:00" data-close="18:00">
+              <th scope="row">Wednesday<span class="hours__today" hidden> (today)</span></th>
+              <td>7:00 AM to 6:00 PM</td>
+            </tr>
+            <tr data-day="4" data-open="07:00" data-close="18:00">
+              <th scope="row">Thursday<span class="hours__today" hidden> (today)</span></th>
+              <td>7:00 AM to 6:00 PM</td>
+            </tr>
+            <tr data-day="5" data-open="07:00" data-close="18:00">
+              <th scope="row">Friday<span class="hours__today" hidden> (today)</span></th>
+              <td>7:00 AM to 6:00 PM</td>
+            </tr>
+            <tr data-day="6" data-open="08:00" data-close="16:00">
+              <th scope="row">Saturday<span class="hours__today" hidden> (today)</span></th>
+              <td>8:00 AM to 4:00 PM</td>
+            </tr>
+            <tr data-day="0" data-open="08:00" data-close="16:00">
+              <th scope="row">Sunday<span class="hours__today" hidden> (today)</span></th>
+              <td>8:00 AM to 4:00 PM</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hours__location">
+          <h3>Visit Us</h3>
+          <!-- PLACEHOLDER: replace with real address -->
+          <address class="hours__address">
+            123 Example Street<br>
+            Sample City
+          </address>
+          <!-- PLACEHOLDER: replace the address in this link as well -->
+          <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=123+Example+Street+Sample+City" target="_blank" rel="noopener noreferrer">
+            Get Directions<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
   </main>
 
   <!-- Footer landmark: footer content will be added in Step 14 -->
