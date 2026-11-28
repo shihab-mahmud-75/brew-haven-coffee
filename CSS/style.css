@@ -889,6 +889,52 @@ body.nav-open {
 }
 
 
+/* Contact: details and social links, stacked on mobile */
+.contact__grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.contact-list,
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.contact-list__label {
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Tappable rows: at least 44px tall */
+.contact-list__link,
+.social-list__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  font-size: var(--text-body);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.contact__social h3 {
+  font-size: var(--text-card);
+}
+
+
 /* =========================================================
    6. RESPONSIVE (desktop type and spacing, 900px and up)
    ========================================================= */
@@ -1030,6 +1076,14 @@ body.nav-open {
 @media (min-width: 900px) {
   .hours__grid {
     grid-template-columns: 3fr 2fr;
+    gap: var(--space-8);
+  }
+}
+
+/* Contact: two columns on desktop */
+@media (min-width: 900px) {
+  .contact__grid {
+    grid-template-columns: 1fr 1fr;
     gap: var(--space-8);
   }
 }
